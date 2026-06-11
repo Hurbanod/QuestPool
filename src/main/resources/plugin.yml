@@ -1,0 +1,39 @@
+name: QuestPool
+version: 1.0.0
+main: ch.spasky.questpool.QuestPoolPlugin
+api-version: "1.21"
+author: spaski
+description: Sistema de loterias y rifas QuestPool
+softdepend: [Vault, Essentials, EconomyShopGUI, PlaceholderAPI]
+
+commands:
+  questpool:
+    description: Comandos principales de QuestPool
+    usage: /questpool help
+    aliases: [qp]
+  loteria:
+    description: Comprar tickets y ver participantes de loterias
+    usage: /loteria buy [nombre] | /loteria lista [nombre] | /loteria recompensas
+  rifa:
+    description: Comprar tickets y ver participantes de rifas
+    usage: /rifa buy [nombre] | /rifa lista [nombre] | /rifa recompensas
+  deportes:
+    description: Apostar y ver participantes en deportes abiertos
+    usage: /deportes buy [nombre] | /deportes list [nombre]
+
+permissions:
+  QuestPool.createlottery:
+    description: Permite crear loterias y rifas
+    default: op
+  QuestPool.buy:
+    description: Permite comprar tickets de loterias y rifas activas
+    default: true
+  QuestPool.list:
+    description: Permite ver la lista de participantes en loterias y rifas activas
+    default: true
+  QuestPool.rewards:
+    description: Permite canjear recompensas pendientes de loterias y rifas
+    default: true
+  QuestPool.admin:
+    description: Permite recargar la configuracion de QuestPool
+    default: op

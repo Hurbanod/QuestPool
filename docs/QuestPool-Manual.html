@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuestPool — Manual de usuario</title>
+  <style>
+    :root {
+      --accent: #c77800;
+      --accent-dark: #8a5400;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #ddd;
+      --bg-code: #f4f4f4;
+      --bg-table-head: #fff3e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 48px 60px;
+      font-size: 11pt;
+    }
+    h1 {
+      color: var(--accent-dark);
+      font-size: 28pt;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-top: 0;
+    }
+    h2 {
+      color: var(--accent-dark);
+      font-size: 16pt;
+      margin-top: 36px;
+      page-break-after: avoid;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+    h3 {
+      font-size: 12pt;
+      color: #333;
+      margin-top: 22px;
+      page-break-after: avoid;
+    }
+    h4 { font-size: 11pt; margin-top: 16px; }
+    p { margin: 8px 0; }
+    .meta {
+      color: var(--muted);
+      font-size: 10pt;
+      margin-bottom: 28px;
+    }
+    .toc {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      padding: 16px 24px;
+      margin: 24px 0 36px;
+      page-break-inside: avoid;
+    }
+    .toc ol { margin: 8px 0; padding-left: 22px; }
+    .toc li { margin: 4px 0; }
+    .toc a { color: var(--accent-dark); text-decoration: none; }
+    code, .cmd {
+      font-family: Consolas, "Courier New", monospace;
+      background: var(--bg-code);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 9.5pt;
+    }
+    pre {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 9pt;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    pre code { background: none; padding: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--bg-table-head); font-weight: 600; }
+    tr:nth-child(even) td { background: #fafafa; }
+    .note {
+      background: #fff8e1;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .warn {
+      background: #ffebee;
+      border-left: 4px solid #c62828;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 10pt;
+    }
+    ul, ol { margin: 8px 0; padding-left: 24px; }
+    li { margin: 4px 0; }
+    .page-break { page-break-before: always; }
+    .cover-logo {
+      font-size: 42pt;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    @media print {
+      body { padding: 20px 30px; }
+      a { color: inherit; text-decoration: none; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover-logo">QuestPool</div>
+<h1>Manual de usuario</h1>
+<p class="meta">
+  <strong>Versión del plugin:</strong> 1.0.0 &nbsp;|&nbsp;
+  <strong>Autor:</strong> spaski &nbsp;|&nbsp;
+  <strong>API:</strong> Paper 1.21+ &nbsp;|&nbsp;
+  <strong>Documento:</strong> wiki / guía práctica
+</p>
+
+<p>
+  <strong>QuestPool</strong> es un plugin de Minecraft (Paper) que integra tres sistemas de apuestas y sorteos
+  en un solo paquete: <strong>loterías de dinero</strong>, <strong>rifas con premios en items</strong> y
+  <strong>deportes paramétricos</strong> (apuestas parimutuel con marcador o solo ganador).
+  Utiliza economía vía <strong>Vault</strong> (Essentials, EconomyShopGUI, etc.).
+</p>
+
+<nav class="toc">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#requisitos">Requisitos e instalación</a></li>
+    <li><a href="#estructura">Estructura de archivos</a></li>
+    <li><a href="#permisos">Permisos</a></li>
+    <li><a href="#comandos-jugador">Comandos para jugadores</a></li>
+    <li><a href="#comandos-admin">Comandos de administración</a></li>
+    <li><a href="#loterias">Loterías (dinero)</a></li>
+    <li><a href="#rifas">Rifas (items / comando)</a></li>
+    <li><a href="#deportes">Deportes (apuestas paramétricas)</a></li>
+    <li><a href="#recompensas">Recompensas pendientes</a></li>
+    <li><a href="#config">Configuración global (config.yml)</a></li>
+    <li><a href="#yaml-loteria">Referencia YAML — lotería / rifa</a></li>
+    <li><a href="#yaml-deportes">Referencia YAML — deportes</a></li>
+    <li><a href="#flujos">Flujos de trabajo (ejemplos)</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
+  </ol>
+</nav>
+
+<h2 id="requisitos">1. Requisitos e instalación</h2>
+
+<h3>Requisitos</h3>
+<ul>
+  <li>Servidor <strong>Paper 1.21</strong> o compatible.</li>
+  <li><strong>Vault</strong> + plugin de economía (EssentialsX, EconomyShopGUI, etc.).</li>
+  <li>Opcional: <strong>PlaceholderAPI</strong> (tags en listas de participantes).</li>
+</ul>
+
+<h3>Instalación</h3>
+<ol>
+  <li>Coloca <code>QuestPool.jar</code> en la carpeta <code>plugins/</code>.</li>
+  <li>Inicia o reinicia el servidor.</li>
+  <li>Se generará <code>plugins/QuestPool/config.yml</code> y las carpetas <code>loterias/</code> y <code>deportes/</code>.</li>
+  <li>Crea loterías, rifas o deportes con los comandos de administración.</li>
+  <li>Edita los archivos <code>.yml</code> generados y pon <code>disabled: false</code> cuando estén listos.</li>
+  <li>Ejecuta <code>/questpool reload</code> o <code>/questpool enabled &lt;nombre&gt;</code>.</li>
+</ol>
+
+<div class="note">
+  Sin Vault activo, las compras de tickets y apuestas de deportes mostrarán el mensaje de economía no disponible.
+</div>
+
+<h2 id="estructura">2. Estructura de archivos</h2>
+
+<pre><code>plugins/QuestPool/
+├── config.yml              # Configuración global, mensajes y GUIs
+├── loterias/               # Una lotería o rifa por archivo .yml
+│   ├── diaria.yml
+│   └── espada.yml
+├── deportes/               # Apuestas deportivas paramétricas
+│   └── mexico-argentina.yml
+├── apuestas/               # (Legacy) archivos antiguos, aún se cargan
+├── pending-rewards.yml     # Premios pendientes de canjear
+└── history/                # Historial de sorteos</code></pre>
+
+<h2 id="permisos">3. Permisos</h2>
+
+<table>
+  <tr><th>Permiso</th><th>Descripción</th><th>Default</th></tr>
+  <tr><td><code>QuestPool.buy</code></td><td>Comprar tickets y apostar en deportes</td><td>true</td></tr>
+  <tr><td><code>QuestPool.list</code></td><td>Ver listas de participantes</td><td>true</td></tr>
+  <tr><td><code>QuestPool.rewards</code></td><td>Canjear recompensas pendientes</td><td>true</td></tr>
+  <tr><td><code>QuestPool.createlottery</code></td><td>Crear loterías, rifas y deportes</td><td>op</td></tr>
+  <tr><td><code>QuestPool.admin</code></td><td>Reload, announce, enabled, deportes open/close/win</td><td>op</td></tr>
+</table>
+
+<h2 id="comandos-jugador">4. Comandos para jugadores</h2>
+
+<h3>Lotería — <code>/loteria</code></h3>
+<table>
+  <tr><th>Comando</th><th>Descripción</th></tr>
+  <tr><td><code>/loteria buy [nombre]</code></td><td>Abre la GUI de compra. Si hay una sola lotería activa, no hace falta el nombre.</td></tr>
+  <tr><td><code>/loteria lista [nombre]</code></td><td>Lista participantes (cabezas con tickets y dinero gastado).</td></tr>
+  <tr><td><code>/loteria recompensas</code></td><td>Canjear premios de lotería pendientes.</td></tr>
+</table>
+
+<h3>Rifa — <code>/rifa</code></h3>
+<table>
+  <tr><th>Comando</th><th>Descripción</th></tr>
+  <tr><td><code>/rifa buy [nombre]</code></td><td>Comprar tickets de rifa activa.</td></tr>
+  <tr><td><code>/rifa lista [nombre]</code></td><td>Ver participantes.</td></tr>
+  <tr><td><code>/rifa inspeccionar [nombre]</code></td><td>Ver items de premio de la rifa.</td></tr>
+  <tr><td><code>/rifa recompensas</code></td><td>Canjear premios de rifa pendientes.</td></tr>
+</table>
+
+<h3>Deportes — <code>/deportes</code></h3>
+<table>
+  <tr><th>Comando</th><th>Descripción</th></tr>
+  <tr><td><code>/deportes buy [nombre]</code></td><td>Abrir menú de apuesta (variables, marcador o ganador, monto).</td></tr>
+  <tr><td><code>/deportes list [nombre]</code></td><td>Ver quién apostó (predicciones opcionales en el lore).</td></tr>
+</table>
+
+<h3>GUI de compra (lotería / rifa)</h3>
+<ul>
+  <li><strong>Rojo (−1):</strong> restar un ticket.</li>
+  <li><strong>Verde (+1):</strong> sumar un ticket.</li>
+  <li><strong>Esmeralda:</strong> confirmar compra.</li>
+  <li><strong>Cofre (solo rifa):</strong> inspeccionar premios. Desde ahí puedes volver con la flecha <em>Volver a comprar</em>.</li>
+</ul>
+
+<h2 id="comandos-admin" class="page-break">5. Comandos de administración</h2>
+
+<p>Comando principal: <code>/questpool</code> (alias: <code>/qp</code>)</p>
+
+<h3>Gestión general</h3>
+<table>
+  <tr><th>Comando</th><th>Permiso</th><th>Descripción</th></tr>
+  <tr><td><code>/questpool help</code></td><td>—</td><td>Lista de comandos.</td></tr>
+  <tr><td><code>/questpool list</code></td><td>—</td><td>Lista todas las loterías y rifas.</td></tr>
+  <tr><td><code>/questpool info &lt;nombre&gt;</code></td><td>—</td><td>Estado detallado de una lotería/rifa.</td></tr>
+  <tr><td><code>/questpool reload</code></td><td>admin</td><td>Recarga config y archivos YML (preserva sesiones abiertas).</td></tr>
+  <tr><td><code>/questpool enabled &lt;nombre&gt;</code></td><td>admin</td><td>Habilita y abre compras (o encola si hay otra activa).</td></tr>
+  <tr><td><code>/questpool disabled &lt;nombre&gt;</code></td><td>admin</td><td>Desactiva una lotería/rifa.</td></tr>
+  <tr><td><code>/questpool announce &lt;nombre&gt;</code></td><td>admin</td><td>Anuncia e inicia ventana de compra manualmente.</td></tr>
+  <tr><td><code>/questpool activatenow &lt;nombre&gt;</code></td><td>admin</td><td>Abre una lotería/rifa <em>onetime</em> de inmediato.</td></tr>
+</table>
+
+<h3>Crear loterías y rifas</h3>
+<table>
+  <tr><th>Comando</th><th>Descripción</th></tr>
+  <tr><td><code>/questpool lottery create &lt;nombre&gt;</code></td><td>Crea lotería de dinero en <code>loterias/&lt;nombre&gt;.yml</code>.</td></tr>
+  <tr><td><code>/questpool raffle create &lt;nombre&gt;</code></td><td>Crea rifa y abre cofre GUI para colocar items de premio.</td></tr>
+</table>
+
+<h3>Deportes (admin)</h3>
+<table>
+  <tr><th>Comando</th><th>Descripción</th></tr>
+  <tr><td><code>/questpool deportes create &lt;nombre&gt;</code></td><td>Crea archivo en <code>deportes/&lt;nombre&gt;.yml</code>.</td></tr>
+  <tr><td><code>/questpool deportes open &lt;nombre&gt;</code></td><td>Abre apuestas y anuncia a jugadores con permiso buy.</td></tr>
+  <tr><td><code>/questpool deportes close &lt;nombre&gt;</code></td><td>Cierra apuestas (obligatorio antes de resolver).</td></tr>
+  <tr><td><code>/questpool deportes win &lt;nombre&gt; …</code></td><td>Registra resultado y reparte premios (ver sección Deportes).</td></tr>
+</table>
+
+<h2 id="loterias">6. Loterías (dinero)</h2>
+
+<p>
+  Una lotería acumula el dinero de todos los tickets vendidos. Al cerrar la ventana de compra se elige un
+  ganador al azar proporcional a los tickets. El premio es el bote menos la comisión de la casa.
+</p>
+
+<h3>Características</h3>
+<ul>
+  <li>Premio en dinero (Vault).</li>
+  <li>Comisión configurable (<code>house-commission-percent</code>).</li>
+  <li>Modo <strong>repeat</strong> (automático cada X segundos) u <strong>onetime</strong> (una sola vez).</li>
+  <li>Si solo hay un participante, se devuelve el 100% del dinero.</li>
+  <li>Premio puede entregarse al instante o quedar pendiente (<code>/loteria recompensas</code>).</li>
+</ul>
+
+<h3>Horarios (schedule)</h3>
+<table>
+  <tr><th>Campo</th><th>Descripción</th></tr>
+  <tr><td><code>mode: repeat</code></td><td>Se repite cada <code>interval-seconds</code>.</td></tr>
+  <tr><td><code>mode: onetime</code></td><td>Un solo ciclo; el admin abre con <code>/questpool activatenow</code>.</td></tr>
+  <tr><td><code>purchase-duration-seconds</code></td><td>Tiempo que los jugadores tienen para comprar (ej. 600 = 10 min).</td></tr>
+  <tr><td><code>initial-delay-seconds</code></td><td>Espera antes del primer ciclo al arrancar el servidor.</td></tr>
+</table>
+
+<h3>Cola automática</h3>
+<p>
+  Si dos loterías/rifas coinciden en el mismo momento, entran en cola por orden de
+  <code>creation-order</code>. Entre cada una hay una pausa de
+  <code>global.queue-cooldown-seconds</code> (default 300 s = 5 min).
+</p>
+
+<h2 id="rifas" class="page-break">7. Rifas (items / comando)</h2>
+
+<p>
+  Las rifas funcionan igual que las loterías en compra de tickets, pero el premio son
+  <strong>items</strong> y/o un <strong>comando</strong> ejecutado al ganador.
+</p>
+
+<h3>Crear una rifa</h3>
+<ol>
+  <li><code>/questpool raffle create mi_rifa</code></li>
+  <li>Se abre un cofre GUI: coloca los items de premio.</li>
+  <li>Cierra el inventario para guardar.</li>
+  <li>Edita <code>loterias/mi_rifa.yml</code>: <code>disabled: false</code>, precio, horario, etc.</li>
+  <li><code>/questpool enabled mi_rifa</code> o espera al horario automático.</li>
+</ol>
+
+<h3>Inspeccionar premios</h3>
+<p>
+  Desde <code>/rifa buy</code> → botón cofre <em>Inspeccionar premios</em>.
+  Desde la vista de premios, la flecha <em>Volver a comprar</em> regresa al menú de tickets
+  conservando la cantidad seleccionada.
+</p>
+
+<h3>Recompensas en YML</h3>
+<pre><code>rewards:
+  give-items: true
+  command: "give %player_name% diamond 64"
+  items:
+    0:
+      display-name: "&6Premio Especial"
+      item: "&lt;base64&gt;"</code></pre>
+
+<h2 id="deportes">8. Deportes (apuestas paramétricas)</h2>
+
+<p>
+  Sistema flexible para apuestas tipo partido (México vs Argentina), torneos (5 jugadores de billar),
+  ajedrez, etc. Usa economía Vault y reparto parimutuel entre acertantes.
+</p>
+
+<h3>Dos modos de apuesta</h3>
+<table>
+  <tr><th>Modo</th><th><code>score-mode</code></th><th>Jugador apuesta</th><th>Admin resuelve</th></tr>
+  <tr>
+    <td><strong>Con marcador</strong></td>
+    <td><code>true</code></td>
+    <td>Define valor para cada variable (ej. México 2, Argentina 1)</td>
+    <td><code>/questpool deportes win pool mexico 2 argentina 1</code></td>
+  </tr>
+  <tr>
+    <td><strong>Solo ganador</strong></td>
+    <td><code>false</code></td>
+    <td>Elige una variable entre 2, 3, 4, 5…</td>
+    <td><code>/questpool deportes win pool jugador3</code></td>
+  </tr>
+</table>
+
+<h3>Flujo de compra (<code>/deportes buy</code>)</h3>
+<ol>
+  <li><strong>Menú de variables:</strong> cada opción es un equipo, jugador, etc.</li>
+  <li><strong>Modo marcador:</strong> click → selector +/- → confirmar → volver al menú → repetir para cada variable.</li>
+  <li><strong>Modo solo ganador:</strong> click en una variable → queda marcada como <em>Elegido</em>.</li>
+  <li><strong>Comprar ticket</strong> (esmeralda) cuando la apuesta está completa.</li>
+  <li><strong>Menú de monto:</strong> subir/bajar apuesta entre min y max → confirmar.</li>
+</ol>
+
+<h3>Etiqueta del marcador (<code>score-label</code>)</h3>
+<p>
+  Personaliza el nombre del sub-marcador: <code>goles</code>, <code>puntos</code>, <code>carambolas</code>, etc.
+  Se muestra en la GUI, listas y mensajes.
+</p>
+<pre><code>score-label: "goles"   # global del deporte
+options:
+  mexico:
+    display-name: "&aMexico"
+    score-label: "goles"   # opcional por variable</code></pre>
+
+<h3>Payout (reparto de premios)</h3>
+<ul>
+  <li>Se calcula un bote total de todas las apuestas.</li>
+  <li>Se descuenta la comisión de la casa (<code>house-commission-percent</code>).</li>
+  <li>Solo ganan quienes acertaron el <strong>ganador</strong> (variable con mayor resultado real).</li>
+  <li>En modo marcador: quien acierta el marcador exacto de <em>todas</em> las variables recibe peso extra
+      (<code>exact-score-bonus-percent</code>, default 25%).</li>
+  <li>En modo solo ganador no aplica bonus de marcador exacto.</li>
+</ul>
+
+<h3>Estados del deporte</h3>
+<table>
+  <tr><th>status</th><th>Significado</th></tr>
+  <tr><td><code>open</code></td><td>Aceptando apuestas.</td></tr>
+  <tr><td><code>closed</code></td><td>Cerrado; listo para resolver con <code>win</code>.</td></tr>
+  <tr><td><code>resolved</code></td><td>Resultado registrado y premios pagados.</td></tr>
+</table>
+
+<h2 id="recompensas">9. Recompensas pendientes</h2>
+<p>
+  Si un jugador gana estando offline o sin espacio en inventario (rifas), el premio se guarda en
+  <code>pending-rewards.yml</code>. El jugador canjea con:
+</p>
+<ul>
+  <li><code>/loteria recompensas</code> — premios en dinero.</li>
+  <li><code>/rifa recompensas</code> — items de rifa.</li>
+</ul>
+
+<h2 id="config" class="page-break">10. Configuración global (config.yml)</h2>
+
+<h3>Secciones principales</h3>
+<table>
+  <tr><th>Sección</th><th>Contenido</th></tr>
+  <tr><td><code>prefix</code></td><td>Prefijo de todos los mensajes del plugin.</td></tr>
+  <tr><td><code>global.queue-cooldown-seconds</code></td><td>Pausa entre loterías/rifas en cola (300 s default).</td></tr>
+  <tr><td><code>defaults.*</code></td><td>Valores al crear loterías, rifas y deportes nuevos.</td></tr>
+  <tr><td><code>buy-gui</code></td><td>Títulos, items y botones de compra de tickets.</td></tr>
+  <tr><td><code>list-gui</code></td><td>Lista de participantes (cabezas, paginación, PlaceholderAPI tag).</td></tr>
+  <tr><td><code>deportes-gui</code></td><td>Textos de menús de deportes. Placeholders: <code>&lt;name&gt;</code> <code>&lt;variable&gt;</code> <code>&lt;score&gt;</code> <code>&lt;score_label&gt;</code></td></tr>
+  <tr><td><code>rewards-gui</code></td><td>Menú de recompensas pendientes.</td></tr>
+  <tr><td><code>messages</code></td><td>Todos los mensajes del chat (personalizables).</td></tr>
+</table>
+
+<h3>Defaults de deportes</h3>
+<pre><code>defaults:
+  deportes:
+    min-bet: 100.0
+    max-bet: 10000.0
+    exact-score-bonus-percent: 25.0
+    score-label: "puntos"</code></pre>
+
+<h2 id="yaml-loteria">11. Referencia YAML — lotería / rifa</h2>
+
+<p>Archivo: <code>plugins/QuestPool/loterias/&lt;nombre&gt;.yml</code></p>
+
+<table>
+  <tr><th>Campo</th><th>Descripción</th></tr>
+  <tr><td><code>name</code></td><td>ID interno (igual al nombre del archivo).</td></tr>
+  <tr><td><code>display-name</code></td><td>Nombre visible con colores <code>&amp;</code>.</td></tr>
+  <tr><td><code>type</code></td><td><code>lottery</code> o <code>raffle</code>.</td></tr>
+  <tr><td><code>disabled</code></td><td><code>true</code> = no participa en sorteos.</td></tr>
+  <tr><td><code>schedule.mode</code></td><td><code>repeat</code> | <code>onetime</code>.</td></tr>
+  <tr><td><code>schedule.interval-seconds</code></td><td>Intervalo entre ciclos (repeat).</td></tr>
+  <tr><td><code>schedule.purchase-duration-seconds</code></td><td>Duración de la ventana de compra.</td></tr>
+  <tr><td><code>max-tickets-per-player</code></td><td>Límite de tickets por jugador por ciclo.</td></tr>
+  <tr><td><code>ticket-price</code></td><td>Precio unitario.</td></tr>
+  <tr><td><code>house-commission-percent</code></td><td>Comisión casa (solo lotería dinero).</td></tr>
+  <tr><td><code>toallmessage</code></td><td>Anuncio al abrir compras.</td></tr>
+  <tr><td><code>winner-message</code></td><td>Mensaje al sortear ganador.</td></tr>
+  <tr><td><code>notify-participants-only</code></td><td>Si true, re-anuncios solo a quien compró tickets.</td></tr>
+</table>
+
+<h2 id="yaml-deportes">12. Referencia YAML — deportes</h2>
+
+<p>Archivo: <code>plugins/QuestPool/deportes/&lt;nombre&gt;.yml</code></p>
+
+<pre><code>display-name: "&eMexico vs Argentina"
+disabled: false
+status: closed          # open | closed | resolved
+
+min-bet: 100
+max-bet: 10000
+house-commission-percent: 10
+exact-score-bonus-percent: 25
+score-label: "goles"
+score-mode: true        # true = marcador | false = solo ganador
+show-predictions-in-list: true
+
+open-message:
+  - "&6Deportes: &e&lt;name&gt;"
+  - "Usa &e&lt;buy_command&gt;"
+
+options:
+  mexico:
+    display-name: "&aMexico"
+    material: LIME_WOOL
+    custom-model-data: 0
+  argentina:
+    display-name: "&bArgentina"
+    material: LIGHT_BLUE_WOOL</code></pre>
+
+<h4>Ejemplo: billar (solo ganador, 5 jugadores)</h4>
+<pre><code>display-name: "&eMesa de billar"
+score-mode: false
+options:
+  jugador1: { display-name: "&eJugador 1", material: RED_WOOL }
+  jugador2: { display-name: "&eJugador 2", material: BLUE_WOOL }
+  jugador3: { display-name: "&eJugador 3", material: GREEN_WOOL }
+  jugador4: { display-name: "&eJugador 4", material: YELLOW_WOOL }
+  jugador5: { display-name: "&eJugador 5", material: PURPLE_WOOL }</code></pre>
+
+<h2 id="flujos" class="page-break">13. Flujos de trabajo (ejemplos)</h2>
+
+<h3>Lotería diaria automática</h3>
+<ol>
+  <li><code>/questpool lottery create diaria</code></li>
+  <li>Editar YML: <code>disabled: false</code>, <code>interval-seconds: 86400</code>, precio, comisión.</li>
+  <li><code>/questpool reload</code></li>
+  <li>Los jugadores usan <code>/loteria buy</code> cuando se abre la ventana.</li>
+</ol>
+
+<h3>Rifa única (onetime) para evento</h3>
+<ol>
+  <li><code>/questpool raffle create evento_navidad</code> → colocar premios en cofre.</li>
+  <li>YML: <code>schedule.mode: onetime</code>, <code>disabled: false</code>.</li>
+  <li><code>/questpool activatenow evento_navidad</code></li>
+  <li>Al terminar el tiempo, se sortea ganador automáticamente.</li>
+</ol>
+
+<h3>Partido de fútbol (deportes con marcador)</h3>
+<ol>
+  <li><code>/questpool deportes create mundial</code></li>
+  <li>Editar variables, <code>score-label: "goles"</code>, <code>score-mode: true</code>, <code>disabled: false</code>.</li>
+  <li><code>/questpool deportes open mundial</code></li>
+  <li>Jugadores: <code>/deportes buy mundial</code></li>
+  <li>Al terminar el partido: <code>/questpool deportes close mundial</code></li>
+  <li><code>/questpool deportes win mundial mexico 2 argentina 1</code></li>
+</ol>
+
+<h3>Torneo billar (solo ganador)</h3>
+<ol>
+  <li>Crear deporte con <code>score-mode: false</code> y 3+ variables.</li>
+  <li><code>/questpool deportes open billar</code></li>
+  <li>Jugadores eligen un participante y apuestan monto.</li>
+  <li><code>/questpool deportes close billar</code></li>
+  <li><code>/questpool deportes win billar jugador3</code></li>
+</ol>
+
+<h2 id="faq">14. Preguntas frecuentes</h2>
+
+<h4>¿Por qué no puedo comprar tickets?</h4>
+<p>La lotería/rifa no está en ventana de compra. Usa <code>/questpool info &lt;nombre&gt;</code> o espera el horario. Verifica <code>disabled: false</code>.</p>
+
+<h4>Hay varias activas y no sé cuál comprar</h4>
+<p>El plugin pedirá el nombre: <code>/loteria buy nombre</code> o <code>/rifa buy nombre</code>.</p>
+
+<h4>¿Cómo cambio mensajes del chat?</h4>
+<p>Edita <code>config.yml</code> → sección <code>messages</code> → <code>/questpool reload</code>.</p>
+
+<h4>¿PlaceholderAPI en listas?</h4>
+<p>Configura <code>list-gui.tag-placeholder</code> (ej. <code>%tag_globaltag%</code>). Requiere PlaceholderAPI instalado.</p>
+
+<h4>¿Reload reinicia cooldowns de loterías abiertas?</h4>
+<p>No. El reload preserva sesiones activas y el tiempo restante de compra.</p>
+
+<h4>¿Puedo tener más de 2 variables en deportes?</h4>
+<p>Sí. Agrega tantas entradas en <code>options:</code> como necesites (mínimo 2).</p>
+
+<div class="warn">
+  <strong>Importante:</strong> Los campos <code>schedule.next-cycle-at</code>, <code>schedule.completed</code> y
+  <code>creation-order</code> los gestiona el plugin. Evita editarlos manualmente salvo que sepas lo que haces.
+</div>
+
+<hr style="margin-top: 40px; border: none; border-top: 1px solid #ccc;">
+<p class="meta" style="text-align: center;">
+  QuestPool v1.0.0 — Manual generado para administradores y jugadores.<br>
+  ch.spasky.questpool · Paper 1.21+
+</p>
+
+</body>
+</html>

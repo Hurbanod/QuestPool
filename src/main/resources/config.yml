@@ -1,0 +1,250 @@
+# QuestPool - Configuracion global
+# Author: spaski
+
+prefix: "&6[QuestPool] &r"
+
+# Cola solo cuando dos loterias/rifas coinciden al mismo momento (ventana de compra)
+global:
+  # Espera entre cada una en cola tras terminar la ventana de compra anterior (300 = 5 minutos)
+  queue-cooldown-seconds: 300
+
+# Valores por defecto al crear una loteria o rifa nueva (/questpool lottery create | raffle create)
+defaults:
+  schedule:
+    mode: repeat
+    interval-seconds: 86400
+    initial-delay-seconds: 0
+    purchase-duration-seconds: 600
+  max-tickets-per-player: 5
+  ticket-price: 2000.0
+  house-commission-percent: 30.0
+
+  deportes:
+    min-bet: 100.0
+    max-bet: 10000.0
+    exact-score-bonus-percent: 25.0
+    score-label: "puntos"
+    open-message:
+      - "&8&m--------------------"
+      - "&6&lDeportes: &e<name>"
+      - "&7Usa &e<buy_command> &7para apostar"
+      - "&8&m--------------------"
+    winner-message:
+      - "&6&lDeportes &e<name> &6| Resultado: &e<results>"
+
+  lottery-winner-message:
+    - "&6&l<name> &a| Ganador: &e<winner>"
+    - "&7Premio: &e<prize>$ &7| Comision casa: &f<commission>$"
+
+  raffle-winner-message:
+    - "&d&l<name> &a| Ganador: &e<winner>"
+
+  # Placeholders toallmessage: <name> <id> <time> (restante) <time_remaining> <time_total> <time_seconds> <price> <max_tickets> <buy_command>
+  # Mensaje global al iniciar una loteria (si la loteria no tiene su propio toallmessage)
+  lottery-toallmessage:
+    - "&8&m--------------------"
+    - "&a&lLa loteria de dinero ha comenzado!"
+    - "&fTienes &e<time> &fpara comprar tus tickets"
+    - "&7Precio: &e<price>$ &7| Max: &e<max_tickets> &7por jugador"
+    - "&7Usa el comando &e/loteria buy &7para comprarlos"
+    - "&8&m--------------------"
+
+  # Mensaje global al iniciar una rifa (si la rifa no tiene su propio toallmessage)
+  raffle-toallmessage:
+    - "&8&m--------------------"
+    - "&d&lLa rifa ha comenzado!"
+    - "&fTienes &e<time> &fpara comprar tus tickets"
+    - "&7Precio: &e<price>$ &7| Max: &e<max_tickets> &7por jugador"
+    - "&7Usa el comando &e/rifa buy &7para comprarlos"
+    - "&8&m--------------------"
+
+# GUI de compra de tickets (/loteria buy | /rifa buy)
+buy-gui:
+  lottery:
+    title: "&8Loteria: &e<name>"
+    material: PAPER
+    name: "&eTicket de Loteria"
+    lore:
+      - "&7Cantidad seleccionada: &e<amount>"
+      - "&7Precio unitario: &e<price>$"
+      - "&7Total: &e<total>$"
+      - "&7Maximo permitido: &e<max>"
+    custom-model-data: 0
+  raffle:
+    title: "&8Rifa: &e<name>"
+    inspect-title: "&dPremios: &e<name>"
+    material: PAPER
+    name: "&dTicket de Rifa"
+    lore:
+      - "&7Cantidad seleccionada: &e<amount>"
+      - "&7Precio unitario: &e<price>$"
+      - "&7Total: &e<total>$"
+      - "&7Maximo permitido: &e<max>"
+    custom-model-data: 0
+  buttons:
+    minus:
+      material: RED_STAINED_GLASS_PANE
+      name: "&c-1"
+      lore:
+        - "&7Restar un ticket"
+    plus:
+      material: LIME_STAINED_GLASS_PANE
+      name: "&a+1"
+      lore:
+        - "&7Sumar un ticket"
+    confirm:
+      material: EMERALD
+      name: "&aConfirmar compra"
+      lore:
+        - "&7Cantidad: &e<amount>"
+        - "&7Total: &e<total>$"
+        - "&eClick para comprar"
+    inspect:
+      material: CHEST
+      name: "&bInspeccionar premios"
+      lore:
+        - "&7Ver items de la rifa"
+    back:
+      material: ARROW
+      name: "&cVolver a comprar"
+      lore:
+        - "&7Regresar al menu de compra"
+
+# GUI de participantes (/loteria lista | /rifa lista)
+list-gui:
+  tag-placeholder: "%tag_globaltag%"
+  items-per-page: 45
+  lottery:
+    title: "&8Loteria &e<name> &7| Pag. <page>/<max_page>"
+  raffle:
+    title: "&8Rifa &e<name> &7| Pag. <page>/<max_page>"
+  head-name: "&f<player>"
+  head-lore:
+    - "&7Tag: &f<tag>"
+    - "&7Tickets: &e<tickets>"
+    - "&7Gastado: &a<spent>$"
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+  previous-page:
+    material: ARROW
+    name: "&cPagina anterior"
+  next-page:
+    material: ARROW
+    name: "&aPagina siguiente"
+  page-info:
+    material: BOOK
+    name: "&ePagina <page>/<max_page>"
+    lore:
+      - "&7Participantes: &f<total>"
+      - "&7Tickets totales: &e<tickets>"
+
+# GUI de deportes (/deportes buy)
+# Placeholders: <name> <variable> <score> <score_label>
+deportes-gui:
+  variables-title: "&8Deportes: &e<name>"
+  score-title: "&8<score_label>: &e<variable>"
+  score-minus-lore: "&7Restar <score_label>"
+  score-plus-lore: "&7Sumar <score_label>"
+  score-display: "&e<score> &7<score_label>"
+  score-display-lore:
+    - "&7Define los &f<score_label> &7de &e<variable>"
+  variable-score-set: "&a<score_label>: &e<score>"
+  variable-score-empty: "&7Sin definir"
+  variable-click-score: "&eClick para definir <score_label>"
+  variable-click-winner: "&eClick para elegir ganador"
+  variable-selected: "&aElegido"
+  buy-ready-name: "&aComprar ticket"
+  buy-pending-name: "&7Completa todas las variables"
+  buy-lore:
+    - "&7Define cada variable y luego compra"
+  amount-title: "&8Apostar: &e<name>"
+  list-title: "&8Deportes &e<name>"
+
+# GUI de recompensas pendientes (/loteria recompensas | /rifa recompensas)
+rewards-gui:
+  lottery:
+    title: "&8Recompensas de Loteria"
+    material: GOLD_INGOT
+    name: "&6Premio: &e<name>"
+    lore:
+      - "&7Loteria: &f<name>"
+      - "&7Premio: &e<prize>$"
+      - "&7Fecha: &f<date>"
+      - ""
+      - "&aClic para canjear"
+  raffle:
+    title: "&8Recompensas de Rifa"
+    name: "&dPremio: &e<name>"
+    lore:
+      - "&7Rifa: &f<name>"
+      - "&7Items: &e<item_count>"
+      - "&7Fecha: &f<date>"
+      - ""
+      - "&aClic para canjear"
+
+messages:
+  no-permission: "&cNo tienes permiso para hacer eso."
+  player-only: "&cEste comando solo puede usarse en el juego."
+  economy-missing: "&cNo hay economia disponible (Vault + Essentials/EconomyShopGUI)."
+  lottery-created: "&aLoteria &e%name% &acreada en &fplugins/QuestPool/loterias/%name%.yml&a. Pon &edisabled: false &ay ejecuta &e/questpool reload &ao &e/questpool enabled %name%"
+  raffle-created: "&aRifa &e%name% &acreada. Coloca el item de recompensa en el cofre y cierralo."
+  raffle-saved: "&aRifa &e%name% &aguardada con &e%amount% &aitem(s) de recompensa."
+  raffle-cancelled: "&cCreacion de rifa cancelada (sin item)."
+  already-exists: "&cYa existe una loteria o rifa con ese nombre."
+  not-found: "&cNo se encontro &e%name%&c."
+  lottery-ended-no-tickets: "&eLa loteria &f%name% &etermino sin participantes."
+  raffle-ended-no-tickets: "&eLa rifa &f%name% &etermino sin participantes."
+  lottery-winner: "&6&l%name% &a| Ganador: &e%winner% &a| Premio: &e%prize%$ &7(comision casa: &f%commission%$&7)"
+  lottery-winner-pending: "&6&l%name% &a| Ganador: &e%winner% &a| Premio: &e%prize%$ &7| Usa &e/loteria recompensas"
+  raffle-winner: "&d&l%name% &a| Ganador: &e%winner%"
+  raffle-winner-pending: "&d&l%name% &a| Ganador: &e%winner% &7| Usa &e/rifa recompensas"
+  reward-delivered-money: "&aRecibiste &e%prize%$ &ade la loteria &e%name%&a."
+  reward-claimed-money: "&aCanjeaste &e%prize%$ &ade la loteria &e%name%&a."
+  reward-claimed-raffle: "&aCanjeaste los premios de la rifa &e%name%&a."
+  reward-stored-pending: "&eTu premio se guardo. Usa &f/loteria recompensas &eo &f/rifa recompensas &epara canjearlo."
+  reward-inventory-full: "&cNo tienes espacio en el inventario. Libera al menos &e%slots% &cespacios e intenta de nuevo."
+  rewards-empty-lottery: "&7No tienes recompensas de loteria pendientes."
+  rewards-empty-raffle: "&7No tienes recompensas de rifa pendientes."
+  buy-success: "&aCompraste &e%amount% &aticket(s) en &e%name%&a. Total: &e%cost%$ &7| Tus tickets: &f%owned%/%max%"
+  buy-not-active: "&cLa loteria/rifa &e%name% &cno esta abierta para compras."
+  buy-no-active-lottery: "&cNo hay ninguna loteria abierta para compras. Usa &e/questpool announce <nombre> &co espera al horario."
+  buy-no-active-raffle: "&cNo hay ninguna rifa abierta para compras. Usa &e/questpool announce <nombre> &co espera al horario."
+  buy-wrong-type: "&cAhora esta activa una &e%type%&c: &e%name%&c. Usa &e%command%"
+  buy-multiple-active: "&cHay varias activas: &e%names%&c. Usa &e%command% <nombre>"
+  buy-max-reached: "&cYa tienes el maximo de tickets (&e%max%&c)."
+  buy-not-enough-money: "&cNo tienes suficiente dinero. Necesitas &e%cost%$&c."
+  buy-invalid-amount: "&cCantidad invalida. Debe ser al menos 1."
+  list-no-participants: "&7Aun no hay participantes en esta loteria/rifa."
+  list-multiple-active: "&cHay varias activas: &e%names%&c. Usa &e%command% <nombre>"
+  inspect-no-items: "&cEsta rifa no tiene items de recompensa configurados."
+  announce-success: "&aAnuncio enviado para &e%name%&a."
+  single-player-refund: "&e%name% &7| Solo un participante (&e%player%&7). Se devolvio &a%refund%$ &7(100%)."
+  enabled-success: "&aLoteria/rifa &e%name% &ahabilitada y abierta para compras."
+  enabled-queued: "&aLoteria/rifa &e%name% &ahabilitada. En cola: &e%active% &atiene compras abiertas. Se abrira en ~%cooldown%s."
+  queue-added: "&7%name% &8en cola por coincidencia de horario. Orden segun fecha de creacion."
+  disabled-success: "&cLoteria/rifa &e%name% &cdesactivada."
+  activatenow-success: "&aOnetime &e%name% &aabierta para compras."
+  activatenow-not-onetime: "&c%name% &cno es onetime. Usa &e/questpool announce <nombre> &co el horario automatico."
+  activatenow-disabled: "&c%name% &cesta desactivada. Usa &e/questpool enabled <nombre> &cprimero."
+  activatenow-queued: "&e%name% &een cola: &e%active% &etiene compras abiertas. Se abrira en ~%cooldown%s."
+  enabled-success-onetime: "&aOnetime &e%name% &ahabilitada. Usa &e/questpool activatenow %id% &apara abrir compras."
+  reloaded: "&aQuestPool recargado correctamente."
+  disabled-info: "&7Esta loteria/rifa esta desactivada en su YML."
+  deportes-created: "&aDeportes &e%name% &acreado en &fplugins/QuestPool/deportes/%name%.yml"
+  deportes-open-success: "&aDeportes &e%name% &aabierto. Usa &e/deportes buy %name%"
+  deportes-close-success: "&eDeportes &f%name% &ecerrado. Solo ganador: &e/questpool deportes win %name% <variable> &7| Con marcador: pares variable+resultado"
+  deportes-win-success: "&aDeportes &e%name% &aresuelto. Resultado: &e%results%"
+  deportes-already-open: "&e%name% &eya esta abierto."
+  deportes-not-enough-options: "&cConfigura al menos 2 variables en el YML."
+  deportes-not-open: "&cEste deporte no esta abierto."
+  deportes-not-closed: "&cCierra el deporte antes de resolver (&e/questpool deportes close&c)."
+  deportes-invalid-option: "&cVariable invalida: &e%option%"
+  deportes-invalid-results: "&cDebes indicar &e%expected% &cvariables con resultado (recibidas: &e%got%&c)."
+  deportes-no-bets: "&cNo hay apuestas registradas."
+  deportes-invalid-amount: "&cMonto invalido. Min: &e%min%$ &c| Max: &e%max%$"
+  deportes-incomplete-draft: "&cCompleta tu apuesta antes de comprar (marcador o ganador)."
+  deportes-bet-success: "&aApostaste &e%amount%$ &aen &e%name% &7| &f%prediction%"
+  deportes-bet-won: "&aGanaste &e%payout%$ &aen &e%name%"
+  deportes-no-active: "&cNo hay ningun deporte abierto. Usa &e/deportes buy <nombre>"
+  deportes-multiple-active: "&cHay varios abiertos: &e%names%&c. Usa &e%command% <nombre>"
+  deportes-list-empty: "&7Aun no hay participantes en este deporte."
